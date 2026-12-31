@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useFavorites } from "../context/FavoritesContext";
+import { categories } from "../data/events";
 
 function Admin() {
   const { allEvents, addEvent, updateEvent, deleteEvent } =
@@ -80,10 +81,11 @@ function Admin() {
           value={form.category}
           onChange={handleChange}
         >
-          <option>Formation</option>
-          <option>Technologie</option>
-          <option>Conférence</option>
-          <option>Atelier</option>
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
         </select>
 
         <input
@@ -141,11 +143,11 @@ function Admin() {
           <h3>{event.title}</h3>
           <p>{event.category} - {event.location}</p>
 
-          <button onClick={() => handleEdit(event)}>
+          <button type="button" onClick={() => handleEdit(event)}>
             Modifier
           </button>
 
-          <button onClick={() => handleDelete(event.id)}>
+          <button type="button" onClick={() => handleDelete(event.id)}>
             Supprimer
           </button>
         </div>

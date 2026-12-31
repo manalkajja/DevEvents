@@ -1,61 +1,45 @@
-
 import { useState } from "react";
 import EventCard from "../components/EventCard";
+import SearchBar from "../components/SearchBar";
+import CategoryFilter from "../components/CategoryFilter";
 import { useFavorites } from "../context/FavoritesContext";
 
 function Events() {
   const { favorites, toggleFavorite, allEvents } = useFavorites();
-
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Toutes");
 
   const filteredEvents = allEvents.filter((event) => {
     const matchSearch = event.title
       .toLowerCase()
-      .includes(search.toLowerCase());
-
-    const matchCategory =
-      category === "Toutes" || event.category === category;
-
+      .includes(search.trim().toLowerCase());
+    const matchCategory = category === "Toutes" || event.category === category;
     return matchSearch && matchCategory;
   });
 
   return (
-    <div className="events-page">
+    <section className="events-page">
       <h1>Nos événements</h1>
-
-      <input
-        placeholder="Rechercher un événement..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-
-      <select
-        value={category}
-        onChange={(e) => setCategory(e.target.value)}
-      >
-        <option value="Toutes">Toutes les catégories</option>
-        <option value="Formation">Formation</option>
-        <option value="Technologie">Technologie</option>
-        <option value="Conférence">Conférence</option>
-        <option value="Atelier">Atelier</option>
-      </select>
-
-      <div className="events-list">
-        {filteredEvents.map((event) => (
-          <EventCard
-            key={event.id}
-            event={event}
-            onFavorite={toggleFavorite}
-            isFavorite={favorites.includes(event.id)}
-          />
-        ))}
+      <div className="search-container">
+        <SearchBar value={search} onChange={setSearch} />
+        <CategoryFilter value={category} onChange={setCategory} />
       </div>
 
-      {filteredEvents.length === 0 && (
-        <p>Aucun événement trouvé.</p>
+      {filteredEvents.length === 0 ? (
+        <p className="empty-message">Aucun événement trouvé.</p>
+      ) : (
+        <div className="events-list">
+          {filteredEvents.map((event) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              onFavorite={toggleFavorite}
+              isFavorite={favorites.includes(event.id)}
+            />
+          ))}
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 
